@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Penguatan PCK di Era AI Generatif — Abdul Rahman Utina, S.Pd., M.Pd.</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Merriweather & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0B2240',
+              light: '#143561',
+              dark: '#061426'
+            },
+            gold: {
+              DEFAULT: '#D4A437',
+              light: '#E8C56E',
+              dark: '#B08322'
+            },
+            skysoft: {
+              DEFAULT: '#D6E8F8',
+              light: '#EDF5FC',
+              dark: '#B8D5F0'
+            }
+          },
+          fontFamily: {
+            serif: ['Merriweather', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Reset & Dasar Layout */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #061426;
+      color: #0B2240;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Pola Grid Laboratorium Halus */
+    .lab-grid-bg {
+      background-image: 
+        linear-gradient(to right, rgba(11, 34, 64, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(11, 34, 64, 0.04) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    .lab-grid-dark {
+      background-image: 
+        linear-gradient(to right, rgba(214, 232, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(214, 232, 248, 0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Kontainer Rasio 16:9 Responsif */
+    #presentation-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 1280px;
+      aspect-ratio: 16 / 9;
+      max-height: calc(100vh - 68px);
+      background: #FFFFFF;
+      border-radius: 16px;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(212, 164, 55, 0.25);
+      overflow: hidden;
+    }
+
+    /* Mode Fullscreen */
+    :fullscreen #presentation-wrapper,
+    :-webkit-full-screen #presentation-wrapper {
+      max-width: 100vw;
+      max-height: 100vh;
+      width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+    }
+
+    /* Animasi Transisi Slide */
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(24px) scale(0.99);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), 
+                  transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.45s;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0) scale(1);
+      z-index: 10;
+    }
+
+    .slide.prev {
+      transform: translateX(-24px) scale(0.99);
+    }
+
+    /* Animasi Orbit Elektron */
+    @keyframes orbit-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .orbit-slow {
+      transform-origin: center;
+      animation: orbit-spin 22s linear infinite;
+    }
+    .orbit-reverse {
+      transform-origin: center;
+      animation: orbit-spin 16s linear infinite reverse;
+    }
+
+    /* Animasi Melayang Halus */
+    @keyframes float-soft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-soft {
+      animation: float-soft 5s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar untuk konten panjang di mobile */
+    .slide::-webkit-scrollbar {
+      width: 5px;
+    }
+    .slide::-webkit-scrollbar-thumb {
+      background: rgba(11, 34, 64, 0.2);
+      border-radius: 10px;
+    }
+
+    /* Efek Kartu Flip / Reveal */
+    .reveal-box {
+      transition: all 0.3s ease;
+    }
+    .reveal-box:hover {
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="p-2 sm:p-4">
+
+  <!-- TOAST NOTIFICATION (Pengganti alert) -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[100] bg-navy text-white px-5 py-2.5 rounded-full shadow-xl border border-gold/50 text-sm font-medium flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 -translate-y-4">
+    <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+    <span id="toast-msg">Teks berhasil disalin!</span>
+  </div>
+
+  <!-- MODAL OVERVIEW / DAFTAR ISI SLIDE -->
+  <div id="overview-modal" class="fixed inset-0 z-[90] bg-navy-dark/90 backdrop-blur-md hidden items-center justify-center p-4 sm:p-8">
+    <div class="bg-white rounded-2xl w-full max-w-5xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden border border-gold/40">
+      <div class="bg-navy text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="font-serif font-bold text-lg text-gold">Daftar Isi Presentasi</h3>
+          <p class="text-xs text-skysoft">Navigasi cepat antar slide presentasi</p>
+        </div>
+        <button id="close-overview" class="p-2 rounded-lg hover:bg-white/10 transition text-white">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="overview-grid" class="p-5 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 bg-skysoft-light">
+        <!-- Diisi otomatis via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- KONTAINER UTAMA SLIDE (16:9) -->
+  <div id="presentation-wrapper">
+
+    <!-- =========================================================
+         SLIDE 1: PROLOG — PERNYATAAN WAMENDIKTISAINTEK PROF. STELLA CHRISTIE
+         ========================================================= -->
+    <section class="slide active bg-navy lab-grid-dark text-white p-8 sm:p-12 justify-between" data-title="Prolog: Pesan Prof. Stella Christie" data-section="Prolog">
+      <!-- Ornamen Atom Sudut Kanan Atas -->
+      <svg class="absolute -right-14 -top-14 w-72 h-72 opacity-15 pointer-events-none" viewBox="0 0 200 200" fill="none">
+        <g class="orbit-slow">
+          <ellipse cx="100" cy="100" rx="82" ry="30" stroke="#D4A437" stroke-width="2" transform="rotate(30 100 100)"/>
+        </g>
+        <g class="orbit-reverse">
+          <ellipse cx="100" cy="100" rx="82" ry="30" stroke="#D6E8F8" stroke-width="2" transform="rotate(-30 100 100)"/>
+        </g>
+        <circle cx="100" cy="100" r="9" fill="#D4A437"/>
+      </svg>
+
+      <div class="flex items-center justify-between relative z-10">
+        <span class="px-3 py-1 rounded-full bg-gold text-navy text-xs font-extrabold tracking-wider uppercase">Prolog Pembuka</span>
+        <span class="text-xs font-semibold text-skysoft">Perspektif Kebijakan & Sains</span>
+      </div>
+
+      <div class="max-w-4xl mx-auto text-center my-auto relative z-10 py-4">
+        <div class="inline-block px-3 py-1 rounded-full bg-white/10 border border-gold/40 text-gold text-[11px] font-bold uppercase tracking-[0.18em] mb-4">Intisari Pandangan Kebijakan Pendidikan Tinggi & Sains</div>
+        <p class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold leading-snug text-white mb-6">
+          Kecerdasan buatan (AI) <span class="text-gold italic">tidak boleh menggantikan proses berpikir murid</span>. AI harus menopang daya pikir mereka, sementara manusia tetap memegang kendali <span class="text-skysoft underline decoration-gold decoration-2 underline-offset-4">kurasi pengetahuan</span>.
+        </p>
+
+        <div class="inline-flex flex-col sm:flex-row items-center gap-3 px-6 py-3 rounded-2xl bg-white/10 border border-gold/40 backdrop-blur-sm">
+          <div class="w-10 h-10 rounded-full bg-gold text-navy font-serif font-black flex items-center justify-center text-sm shrink-0">SC</div>
+          <div class="text-left">
+            <div class="font-bold text-white text-sm sm:text-base">Prof. Stella Christie, Ph.D.</div>
+            <div class="text-xs text-skysoft">Wakil Menteri Pendidikan Tinggi, Sains, dan Teknologi RI • Parafrase Gagasan Kebijakan</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-skysoft/60 border-t border-white/15 pt-3 relative z-10">
+        <span>Jangkar Refleksi: Teknologi sebagai Penopang Nalar Ilmiah</span>
+        <span class="font-semibold text-gold">Universitas Negeri Gorontalo</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 2: HALAMAN JUDUL / COVER UTAMA
+         ========================================================= -->
+    <section class="slide bg-gradient-to-br from-white via-skysoft-light to-skysoft/70 lab-grid-bg p-8 sm:p-12 justify-between" data-title="Judul & Identitas Pembicara" data-section="Pembuka">
+      <!-- Ornamen Molekul & Kurva Emas-Navy Sudut Kanan -->
+      <svg class="absolute right-0 top-0 h-full w-1/2 opacity-15 pointer-events-none" viewBox="0 0 400 500" fill="none">
+        <path d="M260 0 C180 140, 320 280, 160 500 L400 500 L400 0 Z" fill="#0B2240"/>
+        <path d="M245 0 C165 140, 305 280, 145 500" stroke="#D4A437" stroke-width="6"/>
+        <circle cx="310" cy="120" r="14" stroke="#D4A437" stroke-width="3"/>
+        <circle cx="355" cy="185" r="8" fill="#D4A437"/>
+        <line x1="320" y1="132" x2="349" y2="178" stroke="#D4A437" stroke-width="2.5"/>
+        <circle cx="275" cy="210" r="10" stroke="#D6E8F8" stroke-width="2.5"/>
+        <line x1="302" y1="133" x2="280" y2="200" stroke="#D6E8F8" stroke-width="2"/>
+      </svg>
+
+      <!-- Header Institusi -->
+      <div class="flex flex-wrap items-center justify-between gap-2 relative z-10">
+        <div class="flex items-center gap-3">
+          <div class="px-3.5 py-1.5 rounded-xl bg-navy text-white text-xs font-extrabold tracking-wider uppercase flex items-center gap-2 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-gold"></span>
+            <span>Seminar Nasional</span>
+          </div>
+          <span class="text-xs sm:text-sm font-bold text-navy/80">Pascasarjana • Program Studi S3 Pendidikan IPA</span>
+        </div>
+        <span class="text-xs font-semibold text-navy/60">Universitas Negeri Gorontalo</span>
+      </div>
+
+      <!-- Judul Utama -->
+      <div class="max-w-3xl my-auto py-4 relative z-10">
+        <div class="flex items-stretch gap-4 sm:gap-5">
+          <div class="w-1.5 sm:w-2 bg-gold rounded-full shrink-0"></div>
+          <div>
+            <div class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.18em] text-gold-dark mb-2">Materi Pembicara Utama</div>
+            <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-black text-navy leading-tight mb-4">
+              Penguatan <span class="text-gold-dark italic">Pedagogical Content Knowledge</span> (PCK) di Era AI Generatif
+            </h1>
+            <p class="text-base sm:text-lg text-navy/80 font-medium leading-relaxed max-w-2xl">
+              Merancang Pembelajaran Berdiferensiasi dan Asesmen Formatif Cepat untuk Membangun Literasi Sains
+            </p>
+          </div>
+        </div>
+
+        <!-- Identitas Pembicara -->
+        <div class="mt-8 inline-flex flex-wrap items-center gap-4 bg-white/90 backdrop-blur-sm border border-gold/50 rounded-2xl px-5 py-3.5 shadow-md">
+          <div class="w-11 h-11 rounded-xl bg-navy text-gold font-serif font-black text-base flex items-center justify-center shrink-0">AU</div>
+          <div>
+            <div class="font-serif font-bold text-navy text-base sm:text-lg">Abdul Rahman Utina, S.Pd., M.Pd.</div>
+            <div class="text-xs text-navy/70 font-semibold">Pembicara Utama • Seminar Nasional Pendidikan IPA</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Info Jadwal -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-navy/65 border-t border-navy/10 pt-3 relative z-10">
+        <span class="font-semibold">Rabu, 23 Desember 2026 • 08.00 WITA s/d Selesai • Via Zoom Meeting (Daring)</span>
+        <span class="font-bold text-navy">Universitas Negeri Gorontalo</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 3: REALITAS RUANG KELAS (DILEMA KLASIK)
+         ========================================================= -->
+    <section class="slide bg-white lab-grid-bg p-8 sm:p-12 justify-between" data-title="Dilema Klasik Kelas IPA" data-section="Konteks">
+      <!-- Ornamen Daun & Gelombang Sains -->
+      <svg class="absolute right-0 bottom-0 w-72 h-72 opacity-[0.07] pointer-events-none" viewBox="0 0 200 200" fill="none">
+        <path d="M20 180 C60 80, 140 60, 180 20 C160 120, 110 160, 20 180Z" fill="#0B2240"/>
+        <path d="M20 180 L180 20" stroke="#D4A437" stroke-width="3"/>
+      </svg>
+
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-navy text-gold text-xs font-bold tracking-wider uppercase">Realitas Ruang Kelas</span>
+        <span class="text-xs font-semibold text-navy/60">Potret Keseharian Pendidik IPA</span>
+      </div>
+
+      <div class="grid md:grid-cols-12 gap-6 items-center my-auto py-3">
+        <!-- Kolom Kiri: Judul & Ringkasan Dilema -->
+        <div class="md:col-span-5 flex flex-col items-start">
+          <div class="w-12 h-1.5 bg-gold rounded-full mb-4"></div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy leading-tight mb-3">
+            Dilema Klasik di Ruang <span class="text-gold-dark italic">Kelas IPA</span>
+          </h2>
+          <p class="text-navy/75 text-sm sm:text-base leading-relaxed mb-5">
+            Satu kelas, beragam kesiapan belajar, dan waktu persiapan yang sangat terbatas.
+          </p>
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-skysoft-light border border-navy/10 text-xs font-bold text-navy">
+            <span class="w-2 h-2 rounded-full bg-gold"></span>
+            <span>1 Topik IPA • 30+ Murid • Kesiapan Beragam</span>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Visual 3 Spektrum Kesiapan Murid -->
+        <div class="md:col-span-7 space-y-3">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-navy/60 px-1">Spektrum Kesiapan dalam Satu Kelas</div>
+
+          <div class="p-4 rounded-2xl bg-skysoft-light border-l-4 border-navy flex items-start gap-3.5 shadow-sm">
+            <div class="w-9 h-9 rounded-xl bg-navy text-gold font-bold text-xs flex items-center justify-center shrink-0">01</div>
+            <div>
+              <div class="font-bold text-navy text-sm sm:text-base">Siap Tantangan & Analisis Data</div>
+              <div class="text-xs sm:text-sm text-navy/75 mt-0.5">Fasih membaca grafik, menafsirkan bukti, dan siap memecahkan masalah terbuka.</div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-skysoft-light border-l-4 border-gold flex items-start gap-3.5 shadow-sm">
+            <div class="w-9 h-9 rounded-xl bg-gold text-navy font-extrabold text-xs flex items-center justify-center shrink-0">02</div>
+            <div>
+              <div class="font-bold text-navy text-sm sm:text-base">Butuh Analogi Kehidupan Sehari-hari</div>
+              <div class="text-xs sm:text-sm text-navy/75 mt-0.5">Memahami konsep dasar, namun memerlukan contoh kontekstual agar tidak sekadar hafalan.</div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-skysoft-light border-l-4 border-skysoft-dark flex items-start gap-3.5 shadow-sm">
+            <div class="w-9 h-9 rounded-xl bg-white border border-navy/15 text-navy font-bold text-xs flex items-center justify-center shrink-0">03</div>
+            <div>
+              <div class="font-bold text-navy text-sm sm:text-base">Perlu Pendampingan Dasar</div>
+              <div class="text-xs sm:text-sm text-navy/75 mt-0.5">Masih memerlukan bimbingan memahami bacaan ilmiah dan hubungan sebab-akibat sederhana.</div>
+            </div>
+          </div>
+
+          <!-- Kesimpulan Keterbatasan Waktu -->
+          <div class="p-3.5 rounded-xl bg-navy text-white text-xs sm:text-sm font-medium flex items-center gap-3 shadow-md mt-2">
+            <span class="text-lg shrink-0">⏳</span>
+            <span><strong class="text-gold">Tantangan Nyata:</strong> Menyiapkan variasi lembar kerja secara manual untuk semua spektrum tersebut menyita waktu dan energi guru.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-navy/50 border-t border-navy/10 pt-3">
+        <span>Realitas yang menuntut inovasi desain pembelajaran</span>
+        <span class="font-semibold text-navy">Universitas Negeri Gorontalo</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 4: TEMUAN EMPIRIS & TANTANGAN NYATA (DATA RISET)
+         ========================================================= -->
+    <section class="slide bg-white lab-grid-bg p-8 sm:p-12 justify-between" data-title="Tantangan & Data Riset" data-section="Konteks">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-navy text-gold text-xs font-bold tracking-wider uppercase">Tantangan & Data Riset</span>
+        <span class="text-xs font-semibold text-navy/60">Fakta Lapangan</span>
+      </div>
+
+      <div class="my-auto py-3">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy mb-2">
+          Tiga Tantangan Nyata di Ruang Kelas IPA & Peluang AI
+        </h2>
+        <p class="text-sm text-navy/70 mb-5">Survei <strong>Walton Family Foundation & Gallup (2025)</strong> terhadap <strong>2.232 guru K-12 (AS)</strong> menunjukkan paradoks yang menarik:</p>
+
+        <div class="grid sm:grid-cols-3 gap-4 mb-5">
+          <div class="p-5 rounded-2xl border border-navy/10 bg-skysoft-light flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="text-3xl font-serif font-black text-navy mb-1">5,9 Jam</div>
+              <div class="text-xs font-bold uppercase text-gold-dark mb-2">Penghematan / Minggu</div>
+              <p class="text-xs sm:text-sm text-navy/80 leading-relaxed">Guru yang memakai AI minimal mingguan menghemat rata-rata 5,9 jam/pekan—setara <strong>6 minggu penuh</strong> dalam satu tahun ajaran.</p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl border border-navy/10 bg-skysoft-light flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="text-3xl font-serif font-black text-navy mb-1">84%</div>
+              <div class="text-xs font-bold uppercase text-gold-dark mb-2">Efisiensi Bahan Ajar</div>
+              <p class="text-xs sm:text-sm text-navy/80 leading-relaxed">Di antara pengguna AI, guru melaporkan efisiensi tinggi untuk menyusun LKPD (84%), asesmen/kuis (83%), dan adaptasi materi (74%).</p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl border-2 border-gold bg-navy text-white flex flex-col justify-between shadow-md">
+            <div>
+              <div class="text-3xl font-serif font-black text-gold mb-1">68%</div>
+              <div class="text-xs font-bold uppercase text-skysoft mb-2">Kesenjangan Pelatihan</div>
+              <p class="text-xs sm:text-sm text-skysoft/90 leading-relaxed">Sebanyak 68% guru <strong>belum pernah menerima pelatihan AI</strong> yang terstruktur secara pedagogis—mayoritas belajar otodidak.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-skysoft-light/70 border border-navy/10 text-xs sm:text-sm text-navy font-medium text-center">
+          Artinya: Tantangan kita hari ini bukan lagi soal <em>akses teknologi</em>, melainkan <strong>kecakapan pedagogis (PCK)</strong> dalam mengendalikannya.
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-[11px] text-navy/55 border-t border-navy/10 pt-3">
+        <span>Rujukan: Walton Family Foundation & Gallup (2025), <em>Teaching for Tomorrow: Unlocking Six Weeks a Year With AI</em>.</span>
+        <span class="font-semibold text-navy">Data Empiris</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 5: REFLEKSI BERSAMA (KONEKSI EMOSIONAL)
+         ========================================================= -->
+    <section class="slide bg-skysoft-light lab-grid-bg p-8 sm:p-12 justify-between" data-title="Refleksi Bersama" data-section="Konteks">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-navy text-gold text-xs font-bold tracking-wider uppercase">Refleksi Bersama</span>
+        <span class="text-xs font-semibold text-navy/60">Perspektif Pendidik</span>
+      </div>
+
+      <div class="max-w-4xl mx-auto text-center my-auto py-4">
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-navy mb-3">
+          Saat AI Generatif Hadir di Ruang Guru, Di Mana Posisi Kita?
+        </h2>
+        <p class="text-sm sm:text-base text-navy/75 mb-7 max-w-2xl mx-auto">
+          Di tengah cepatnya perkembangan teknologi, sangat wajar jika muncul beragam respons di kalangan pendidik dan akademisi IPA.
+        </p>
+
+        <div class="grid sm:grid-cols-3 gap-4 text-left">
+          <div class="bg-white p-5 rounded-2xl border border-navy/10 shadow-sm">
+            <div class="text-3xl mb-2">🤩</div>
+            <h3 class="font-bold text-navy mb-1">Antusias</h3>
+            <p class="text-xs sm:text-sm text-navy/75 leading-relaxed">“Akhirnya ada alat bantu yang mampu meringankan beban administratif dan persiapan mengajar.”</p>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-navy/10 shadow-sm">
+            <div class="text-3xl mb-2">🤔</div>
+            <h3 class="font-bold text-navy mb-1">Kritis & Ragu</h3>
+            <p class="text-xs sm:text-sm text-navy/75 leading-relaxed">“Apakah konsep sains yang dihasilkan AI benar-benar akurat dan bebas miskonsepsi?”</p>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-navy/10 shadow-sm">
+            <div class="text-3xl mb-2">😟</div>
+            <h3 class="font-bold text-navy mb-1">Cemas</h3>
+            <p class="text-xs sm:text-sm text-navy/75 leading-relaxed">“Bagaimana jika murid hanya mencari jawaban instan dan kehilangan daya nalar ilmiahnya?”</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-navy/50 border-t border-navy/10 pt-3">
+        <span>Ketiga perasaan ini justru menjadi modal awal sikap ilmiah yang sehat</span>
+        <span class="font-semibold text-navy">Perspektif Pendidik</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 6: PRINSIP UTAMA (WAWASAN + RUJUKAN UNESCO)
+         ========================================================= -->
+    <section class="slide bg-navy lab-grid-dark text-white p-8 sm:p-12 justify-between" data-title="Prinsip Utama" data-section="Konteks">
+      <!-- Ornamen Kaca Pembesar Sains Minimalis -->
+      <svg class="absolute right-8 bottom-8 w-56 h-56 opacity-10 pointer-events-none" viewBox="0 0 100 100" fill="none" stroke="#D4A437" stroke-width="2.5">
+        <circle cx="42" cy="42" r="24"/>
+        <line x1="60" y1="60" x2="88" y2="88" stroke-width="5" stroke-linecap="round"/>
+        <path d="M32 42 H52 M42 32 V52" stroke="#D6E8F8" stroke-width="2"/>
+      </svg>
+
+      <div class="flex items-center justify-between relative z-10">
+        <span class="px-3 py-1 rounded-full bg-gold text-navy text-xs font-extrabold tracking-wider uppercase">Prinsip Utama</span>
+        <span class="text-xs font-semibold text-skysoft">Human-Centered AI</span>
+      </div>
+
+      <div class="max-w-4xl mx-auto text-center my-auto relative z-10">
+        <div class="text-xs uppercase tracking-[0.2em] text-gold font-bold mb-4">Satu Prinsip yang Menjadi Jangkar</div>
+        <blockquote class="font-serif text-2xl sm:text-4xl font-bold leading-snug text-white mb-6">
+          “AI tidak akan menggantikan guru IPA. Namun, guru IPA dengan <span class="text-gold italic">PCK kuat</span> yang menguasai AI akan jauh lebih efektif membangun <span class="text-skysoft underline decoration-gold decoration-2 underline-offset-4">literasi sains</span>.”
+        </blockquote>
+        <div class="inline-flex flex-col sm:flex-row items-center gap-2 px-5 py-2.5 rounded-2xl bg-white/10 border border-white/20 text-xs sm:text-sm text-skysoft">
+          <span>Sejalan dengan <strong>UNESCO (2023)</strong>: pemanfaatan AI generatif wajib berpusat pada manusia (<em>human agency</em>) untuk memperkuat peran guru, bukan menggantikannya.</span>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-[11px] text-skysoft/60 border-t border-white/15 pt-3 relative z-10">
+        <span>Rujukan: Miao & Holmes, UNESCO (2023), <em>Guidance for Generative AI in Education and Research</em>.</span>
+        <span class="font-semibold text-gold">PCK sebagai Nakhoda</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 7: ALUR PEMBAHASAN
+         ========================================================= -->
+    <section class="slide bg-white lab-grid-bg p-8 sm:p-12 justify-between" data-title="Alur Pembahasan" data-section="Konteks">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-navy text-gold text-xs font-bold tracking-wider uppercase">Peta Pembahasan</span>
+        <span class="text-xs font-semibold text-navy/60">Empat Fokus Utama</span>
+      </div>
+
+      <div class="my-auto py-2">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy mb-2">
+          Empat Langkah Praktis dari Konsep Menuju Kelas
+        </h2>
+        <p class="text-sm text-navy/70 mb-6">Pembahasan hari ini bergerak runtut dari penguatan kerangka PCK hingga praktik langsung yang siap diadaptasi.</p>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-5 rounded-2xl bg-skysoft-light border-t-4 border-navy shadow-sm">
+            <div class="text-xs font-extrabold text-gold-dark uppercase mb-1">01 • Fondasi</div>
+            <h3 class="font-serif font-bold text-navy text-lg mb-2">Sinergi PCK & AI</h3>
+            <p class="text-xs sm:text-sm text-navy/75">Memposisikan guru sebagai filter kebenaran konsep (CK) dan pengarah pedagogi (PK).</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-skysoft-light border-t-4 border-gold shadow-sm">
+            <div class="text-xs font-extrabold text-gold-dark uppercase mb-1">02 • Diferensiasi</div>
+            <h3 class="font-serif font-bold text-navy text-lg mb-2">Desain Berdiferensiasi</h3>
+            <p class="text-xs sm:text-sm text-navy/75">Mengolah satu fenomena IPA menjadi tiga level bacaan dan panduan pertanyaan bertingkat.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-skysoft-light border-t-4 border-navy shadow-sm">
+            <div class="text-xs font-extrabold text-gold-dark uppercase mb-1">03 • Asesmen</div>
+            <h3 class="font-serif font-bold text-navy text-lg mb-2">Asesmen Formatif</h3>
+            <p class="text-xs sm:text-sm text-navy/75">Merancang soal literasi sains berbasis pengecoh diagnostik untuk mendeteksi miskonsepsi.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-skysoft-light border-t-4 border-gold shadow-sm">
+            <div class="text-xs font-extrabold text-gold-dark uppercase mb-1">04 • Kurasi & Riset</div>
+            <h3 class="font-serif font-bold text-navy text-lg mb-2">Verifikasi, Riset & Aksi</h3>
+            <p class="text-xs sm:text-sm text-navy/75">Lima pilar audit kritis & etika data sebelum materi masuk kelas, disertai peluang riset dan langkah aksi nyata.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-navy/50 border-t border-navy/10 pt-3">
+        <span>Fondasi desain belajar sebelum dikemas ke dalam gamifikasi IPA</span>
+        <span class="font-semibold text-navy">Pascasarjana S3 Pendidikan IPA</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 8: DAMPAK JANGKA PANJANG
+         ========================================================= -->
+    <section class="slide bg-white lab-grid-bg p-8 sm:p-12 justify-between" data-title="Dampak Pembelajaran" data-section="Konteks">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-navy text-gold text-xs font-bold tracking-wider uppercase">Orientasi Dampak</span>
+        <span class="text-xs font-semibold text-navy/60">Tujuan Akhir</span>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 items-center my-auto py-4">
+        <div>
+          <div class="w-12 h-1.5 bg-gold rounded-full mb-4"></div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mb-4">Dampak yang Ingin Kita Tinggalkan</h2>
+          <p class="text-navy/80 text-sm sm:text-base leading-relaxed mb-4">
+            Tujuan akhir kita <strong>bukan</strong> sekadar melahirkan pendidik yang mahir mengetik perintah di layar komputer.
+          </p>
+          <p class="text-navy text-base sm:text-lg font-semibold leading-relaxed">
+            Dampak sejati kita ada pada lahirnya generasi murid yang mampu berpikir kritis, menimbang bukti ilmiah, dan memecahkan masalah nyata di lingkungan sekitarnya.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <div class="p-4 rounded-2xl bg-navy text-white flex items-center gap-4 shadow">
+            <div class="w-10 h-10 rounded-xl bg-gold text-navy font-bold flex items-center justify-center shrink-0">01</div>
+            <div>
+              <div class="font-bold text-sm sm:text-base">Murid Melampaui Hafalan</div>
+              <div class="text-xs text-skysoft">Mampu menjelaskan fenomena alam dan mengevaluasi klaim ilmiah dengan bahasa sendiri.</div>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-skysoft-light border border-navy/10 text-navy flex items-center gap-4">
+            <div class="w-10 h-10 rounded-xl bg-navy text-gold font-bold flex items-center justify-center shrink-0">02</div>
+            <div>
+              <div class="font-bold text-sm sm:text-base">Waktu Guru Kembali untuk Murid</div>
+              <div class="text-xs text-navy/70">Fokus bergeser dari beban administratif ke pendampingan diskusi dan empati kelas.</div>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-skysoft-light border border-navy/10 text-navy flex items-center gap-4">
+            <div class="w-10 h-10 rounded-xl bg-navy text-gold font-bold flex items-center justify-center shrink-0">03</div>
+            <div>
+              <div class="font-bold text-sm sm:text-base">Pembelajaran IPA Lebih Inklusif</div>
+              <div class="text-xs text-navy/70">Setiap murid memperoleh tantangan belajar yang adil sesuai tingkat kesiapannya.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-navy/50 border-t border-navy/10 pt-3">
+        <span>Dari Efisiensi Guru Menuju Literasi Sains Murid</span>
+        <span class="font-semibold text-navy">Orientasi Dampak</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 9 (BARU): EVOLUSI TEORI — DARI PCK KE INTELLIGENT-TPACK
+         ========================================================= -->
+    <section class="slide bg-white lab-grid-bg p-8 sm:p-12 justify-between" data-title="Evolusi Teori: PCK ke AI-TPACK" data-section="Kerangka PCK">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-navy text-gold text-xs font-bold tracking-wider uppercase">Landasan Teoretis</span>
+        <span class="text-xs font-semibold text-navy/60">Transformasi Kerangka Kerja</span>
+      </div>
+
+      <div class="my-auto py-2">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy mb-2 text-center">
+          Evolusi Kerangka Guru: Dari <span class="text-gold-dark italic">PCK</span> Menuju <span class="text-gold-dark italic">Intelligent-TPACK</span>
+        </h2>
+        <p class="text-center text-xs sm:text-sm text-navy/75 mb-6 max-w-3xl mx-auto">
+          Secara akademik, integrasi AI generatif dalam pendidikan IPA tidak meninggalkan teori lama, melainkan memperluas fondasi keilmuan pendidik.
+        </p>
+
+        <div class="grid md:grid-cols-3 gap-4 max-w-5xl mx-auto items-stretch">
+          <!-- Tahap 1: Shulman -->
+          <div class="p-5 rounded-2xl bg-skysoft-light border-t-4 border-navy/60 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="text-[11px] font-extrabold text-navy/60 uppercase tracking-wider mb-1">1986 • Fondasi Klasik</div>
+              <h3 class="font-serif font-bold text-lg text-navy mb-2">PCK (Shulman)</h3>
+              <p class="text-xs sm:text-sm text-navy/80 leading-relaxed">
+                Perpaduan <em>Content Knowledge</em> (CK) dan <em>Pedagogical Knowledge</em> (PK) untuk mengubah materi sains yang kompleks agar mudah dipahami murid.
+              </p>
+            </div>
+            <div class="mt-4 pt-2 border-t border-navy/10 text-[11px] font-semibold text-navy/70">Fokus: Akurasi Sains & Strategi Mengajar</div>
+          </div>
+
+          <!-- Tahap 2: Mishra & Koehler -->
+          <div class="p-5 rounded-2xl bg-skysoft-light border-t-4 border-gold flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="text-[11px] font-extrabold text-gold-dark uppercase tracking-wider mb-1">2006 • Era Digital</div>
+              <h3 class="font-serif font-bold text-lg text-navy mb-2">TPACK (Mishra & Koehler)</h3>
+              <p class="text-xs sm:text-sm text-navy/80 leading-relaxed">
+                Menambahkan <em>Technological Knowledge</em> (TK) untuk memilih media digital, simulasi, dan perangkat teknologi yang selaras dengan tujuan pembelajaran.
+              </p>
+            </div>
+            <div class="mt-4 pt-2 border-t border-navy/10 text-[11px] font-semibold text-navy/70">Fokus: Integrasi Media & Alat Digital</div>
+          </div>
+
+          <!-- Tahap 3: Celik (Intelligent-TPACK) -->
+          <div class="p-5 rounded-2xl bg-navy text-white border-t-4 border-gold flex flex-col justify-between shadow-lg">
+            <div>
+              <div class="text-[11px] font-extrabold text-gold uppercase tracking-wider mb-1">2023+ • Era AI Generatif</div>
+              <h3 class="font-serif font-bold text-lg text-white mb-2">Intelligent-TPACK (Celik)</h3>
+              <p class="text-xs sm:text-sm text-skysoft leading-relaxed">
+                Memperluas TPACK dengan literasi AI: kemampuan merancang <em>prompt</em> pedagogis, mengevaluasi bias/halusinasi AI, serta menjaga etika pembelajaran.
+              </p>
+            </div>
+            <div class="mt-4 pt-2 border-t border-white/15 text-[11px] font-semibold text-gold">Fokus: Kurasi Kritis, Diferensiasi & Etika AI</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-[11px] text-navy/55 border-t border-navy/10 pt-3">
+        <span>Rujukan: Shulman (1986); Mishra & Koehler (2006); Celik, I. (2023), <em>Computers in Human Behavior</em> — Intelligent-TPACK.</span>
+        <span class="font-semibold text-navy">Fondasi Akademik</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 9: KERANGKA PCK & AI (KOKI & DAPUR CERDAS + RISET)
+         ========================================================= -->
+    <section class="slide bg-skysoft-light lab-grid-bg p-8 sm:p-12 justify-between" data-title="Sinergi PCK & AI" data-section="Kerangka PCK">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-gold text-navy text-xs font-extrabold tracking-wider uppercase">Kerangka PCK & AI</span>
+        <span class="text-xs font-semibold text-navy/60">Kemitraan Kognitif</span>
+      </div>
+
+      <div class="my-auto py-2">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy mb-2 text-center">
+          PCK + AI Generatif: <span class="text-gold-dark italic">Koki Profesional & Dapur Cerdas</span>
+        </h2>
+        <p class="text-center text-sm text-navy/75 mb-5 max-w-3xl mx-auto">
+          Riset <strong>Blonder et al. (2024)</strong> dan <strong>Lee & Zhai (2024)</strong> menegaskan bahwa PCK tetap menjadi inti untuk mengubah konten IPA menjadi pembelajaran bermakna, sementara AI berperan sebagai <em>cognitive partner</em>.
+        </p>
+
+        <div class="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+          <div class="bg-white rounded-2xl p-6 border-2 border-navy/10 shadow-sm">
+            <div class="w-12 h-12 rounded-xl bg-skysoft flex items-center justify-center text-2xl mb-3">⚙️</div>
+            <h3 class="font-serif font-bold text-xl text-navy mb-2">Dapur Cerdas (AI Generatif)</h3>
+            <ul class="space-y-2 text-sm text-navy/80">
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">•</span> Menyiapkan draf awal dan variasi bahan ajar dalam hitungan detik.</li>
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">•</span> Membantu menyusun alternatif penjelasan, rubrik, dan simulasi pertanyaan.</li>
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">•</span> Bekerja cepat tanpa lelah, tetapi tidak mengenal karakter murid di ruang kelas.</li>
+            </ul>
+          </div>
+
+          <div class="bg-navy text-white rounded-2xl p-6 border-2 border-gold shadow-lg">
+            <div class="w-12 h-12 rounded-xl bg-gold flex items-center justify-center text-2xl mb-3">👨‍🍳</div>
+            <h3 class="font-serif font-bold text-xl text-gold mb-2">Koki Profesional (Guru dengan PCK)</h3>
+            <ul class="space-y-2 text-sm text-skysoft">
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">•</span> Memilih bahan segar dan menyaring kekeliruan ilmiah (<em>Content Knowledge</em>).</li>
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">•</span> Menyesuaikan porsi dan metode sesuai kebutuhan murid (<em>Pedagogical Knowledge</em>).</li>
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">•</span> Mencicipi dan memvalidasi kualitas sebelum disajikan kepada murid.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-[11px] text-navy/55 border-t border-navy/10 pt-3">
+        <span>Rujukan: Blonder et al. (2024); Lee & Zhai (2024); Chiu (2023) — GenAI sebagai <em>interactive cognitive partner</em>.</span>
+        <span class="font-semibold text-navy">Teknologi mempercepat, guru menentukan makna</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 10: CK SEBAGAI SARINGAN LABORATORIUM (+ COOPER 2023)
+         ========================================================= -->
+    <section class="slide bg-white lab-grid-bg p-8 sm:p-12 justify-between" data-title="Akurasi Konsep (CK)" data-section="Kerangka PCK">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-navy text-gold text-xs font-bold tracking-wider uppercase">Content Knowledge (CK)</span>
+        <span class="text-xs font-semibold text-navy/60">Filter Akurasi Sains</span>
+      </div>
+
+      <div class="grid md:grid-cols-12 gap-6 items-center my-auto py-2">
+        <div class="md:col-span-5 flex flex-col items-center justify-center p-6 bg-skysoft-light rounded-2xl border border-navy/10">
+          <!-- Ilustrasi SVG Corong / Saringan Laboratorium -->
+          <svg class="w-40 h-40 float-soft" viewBox="0 0 120 120" fill="none">
+            <path d="M20 20 H100 L70 60 V95 L50 102 V60 L20 20Z" fill="#D6E8F8" stroke="#0B2240" stroke-width="3" stroke-linejoin="round"/>
+            <line x1="30" y1="35" x2="90" y2="35" stroke="#D4A437" stroke-width="3" stroke-dasharray="5 3"/>
+            <circle cx="45" cy="25" r="4" fill="#EF4444"/>
+            <circle cx="72" cy="28" r="3" fill="#EF4444"/>
+            <circle cx="60" cy="78" r="4" fill="#0B2240"/>
+            <circle cx="60" cy="112" r="4" fill="#D4A437"/>
+          </svg>
+          <span class="text-xs font-bold uppercase tracking-wider text-navy mt-2">Saringan Laboratorium</span>
+        </div>
+
+        <div class="md:col-span-7 space-y-4">
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy leading-tight">
+            Content Knowledge Berperan Sebagai <span class="text-gold-dark italic">Filter Akurasi</span>
+          </h2>
+          <p class="text-sm sm:text-base text-navy/80 leading-relaxed">
+            Studi <strong>Cooper (2023)</strong> dalam <em>Journal of Science Education and Technology</em> mengingatkan bahwa AI generatif dapat terdengar meyakinkan saat menyederhanakan konsep IPA secara keliru atau memunculkan referensi fiktif.
+          </p>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs sm:text-sm">
+              <div class="font-bold text-red-700 mb-1">❌ Keluaran AI yang Rawan Keliru</div>
+              <p class="text-red-900/80">“Penguapan air hanya terjadi ketika air mendidih pada suhu 100°C.”</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm">
+              <div class="font-bold text-emerald-700 mb-1">✅ Hasil Filter CK Guru</div>
+              <p class="text-emerald-900/80">“Penguapan terjadi di berbagai suhu pada permukaan air, bukan hanya saat mendidih.”</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-[11px] text-navy/55 border-t border-navy/10 pt-3">
+        <span>Rujukan: Cooper, G. (2023), <em>Journal of Science Education and Technology</em>, 32, 444–452.</span>
+        <span class="font-semibold text-navy">Kurasi konsep adalah tanggung jawab guru</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 11: PK SEBAGAI KOMPAS EKSPEDISI
+         ========================================================= -->
+    <section class="slide bg-white lab-grid-bg p-8 sm:p-12 justify-between" data-title="Arah Pedagogi (PK)" data-section="Kerangka PCK">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-navy text-gold text-xs font-bold tracking-wider uppercase">Pedagogical Knowledge (PK)</span>
+        <span class="text-xs font-semibold text-navy/60">Pengarah Proses Belajar</span>
+      </div>
+
+      <div class="grid md:grid-cols-12 gap-6 items-center my-auto py-2">
+        <div class="md:col-span-7 space-y-4 order-2 md:order-1">
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy leading-tight">
+            Pedagogical Knowledge Adalah <span class="text-gold-dark italic">Kompas Ekspedisi</span>
+          </h2>
+          <p class="text-sm sm:text-base text-navy/80 leading-relaxed">
+            Tanpa kompas pedagogi, teknologi hanya akan membawa murid pada aktivitas yang ramai di permukaan tetapi kosong dari penalaran ilmiah. Tinjauan riset (<strong>Yan et al., 2024; Peikos & Stavrou, 2025</strong>) menunjukkan AI baru berdampak optimal ketika guru mengarahkannya pada inkuiri dan pemodelan berpikir ilmiah.
+          </p>
+          <div class="space-y-2.5 text-sm text-navy/85">
+            <div class="flex items-center gap-3 p-3 rounded-xl bg-skysoft-light border border-navy/10">
+              <span class="font-extrabold text-gold-dark">1.</span>
+              <span>Menentukan <strong>kapan</strong> murid mengamati, berdiskusi, atau menganalisis data.</span>
+            </div>
+            <div class="flex items-center gap-3 p-3 rounded-xl bg-skysoft-light border border-navy/10">
+              <span class="font-extrabold text-gold-dark">2.</span>
+              <span>Menghubungkan materi abstrak dengan <strong>konteks lokal</strong> di sekitar sekolah.</span>
+            </div>
+            <div class="flex items-center gap-3 p-3 rounded-xl bg-skysoft-light border border-navy/10">
+              <span class="font-extrabold text-gold-dark">3.</span>
+              <span>Menjaga agar murid tetap <strong>berproses berpikir</strong>, bukan sekadar menerima jawaban instan.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-5 flex flex-col items-center justify-center p-6 bg-navy rounded-2xl text-white order-1 md:order-2 shadow-lg">
+          <!-- Ilustrasi SVG Kompas -->
+          <svg class="w-40 h-40" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="60" r="46" stroke="#D4A437" stroke-width="3"/>
+            <circle cx="60" cy="60" r="38" stroke="#D6E8F8" stroke-width="1" stroke-dasharray="4 4"/>
+            <polygon points="60,20 70,60 60,100 50,60" fill="#D4A437"/>
+            <polygon points="60,20 70,60 60,60" fill="#E8C56E"/>
+            <polygon points="60,100 50,60 60,60" fill="#D6E8F8"/>
+            <circle cx="60" cy="60" r="5" fill="#0B2240"/>
+            <text x="56" y="14" fill="#D4A437" font-size="10" font-weight="bold">U</text>
+          </svg>
+          <span class="text-xs font-bold uppercase tracking-wider text-gold mt-3">Kompas Ekspedisi</span>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-[11px] text-navy/55 border-t border-navy/10 pt-3">
+        <span>Rujukan: Yan et al. (2024); Peikos & Stavrou (2025) — Rekonseptualisasi pembelajaran sains dengan GenAI.</span>
+        <span class="font-semibold text-navy">Pedagogi mendahului teknologi</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 12: RUMUS PROMPTING BERBASIS PCK
+         ========================================================= -->
+    <section class="slide bg-navy lab-grid-dark text-white p-8 sm:p-12 justify-between" data-title="Rumus Prompting PCK" data-section="Diferensiasi">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-gold text-navy text-xs font-extrabold tracking-wider uppercase">Arsitektur Perintah AI</span>
+        <span class="text-xs font-semibold text-skysoft">Prompting Berbasis PCK</span>
+      </div>
+
+      <div class="my-auto py-3">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white text-center mb-2">
+          Rumus <span class="text-gold italic">Prompting</span> Berbasis PCK
+        </h2>
+        <p class="text-center text-sm text-skysoft mb-7">Kualitas jawaban AI sangat bergantung pada seberapa tajam kerangka pedagogis yang Anda masukkan.</p>
+
+        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+          <div class="bg-white/10 border border-gold/60 rounded-xl p-3.5 text-center w-40 sm:w-44">
+            <div class="text-[11px] text-gold font-bold uppercase mb-1">1. Peran</div>
+            <div class="text-sm font-bold">Guru IPA Berpengalaman</div>
+          </div>
+          <span class="text-gold text-2xl font-black">+</span>
+          <div class="bg-white/10 border border-skysoft/40 rounded-xl p-3.5 text-center w-40 sm:w-44">
+            <div class="text-[11px] text-skysoft font-bold uppercase mb-1">2. Konteks</div>
+            <div class="text-sm font-bold">Jenjang & Karakter Murid</div>
+          </div>
+          <span class="text-gold text-2xl font-black">+</span>
+          <div class="bg-white/10 border border-gold/60 rounded-xl p-3.5 text-center w-40 sm:w-44">
+            <div class="text-[11px] text-gold font-bold uppercase mb-1">3. Inti & Celah</div>
+            <div class="text-sm font-bold">Konsep & Miskonsepsi</div>
+          </div>
+          <span class="text-gold text-2xl font-black">+</span>
+          <div class="bg-white/10 border border-skysoft/40 rounded-xl p-3.5 text-center w-40 sm:w-44">
+            <div class="text-[11px] text-skysoft font-bold uppercase mb-1">4. Variasi</div>
+            <div class="text-sm font-bold">Level Diferensiasi</div>
+          </div>
+          <span class="text-gold text-2xl font-black">+</span>
+          <div class="bg-white/10 border border-gold/60 rounded-xl p-3.5 text-center w-40 sm:w-44">
+            <div class="text-[11px] text-gold font-bold uppercase mb-1">5. Format</div>
+            <div class="text-sm font-bold">Tabel / Rubrik / Soal</div>
+          </div>
+        </div>
+
+        <div class="mt-7 max-w-2xl mx-auto bg-white/10 rounded-xl p-4 border border-white/20 text-center text-xs sm:text-sm text-skysoft">
+          💡 <strong>Kunci Pembeda:</strong> Menyertakan <em>“miskonsepsi umum murid”</em> pada komponen ke-3 membuat keluaran AI jauh lebih tajam secara ilmiah dibanding prompt umum.
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-skysoft/60 border-t border-white/15 pt-3">
+        <span>Lima Komponen Prompt PCK</span>
+        <span class="font-semibold text-gold">Berlaku untuk seluruh topik IPA</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 13: DIFERENSIASI KONTEN (3 LEVEL SEJAJAR & NATURAL)
+         ========================================================= -->
+    <section class="slide bg-white lab-grid-bg p-8 sm:p-12 justify-between" data-title="Diferensiasi Konten" data-section="Diferensiasi">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-gold text-navy text-xs font-extrabold tracking-wider uppercase">Diferensiasi Konten</span>
+        <span class="text-xs font-semibold text-navy/60">Satu Fenomena, Tiga Pintu Masuk</span>
+      </div>
+
+      <div class="my-auto py-2">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy mb-1">
+          Menyediakan <span class="text-gold-dark italic">“Ukuran Sepatu yang Pas”</span> bagi Setiap Murid
+        </h2>
+        <p class="text-xs sm:text-sm text-navy/75 mb-5">
+          <strong>74% guru</strong> (Gallup & Walton, 2025) merasakan AI mempercepat adaptasi materi sesuai kebutuhan murid. Contoh adaptasi fenomena <strong>Mangrove & Abrasi Pesisir</strong>:
+        </p>
+
+        <div class="grid md:grid-cols-3 gap-4">
+          <!-- Level Dasar -->
+          <div class="bg-skysoft-light border-t-4 border-skysoft-dark rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="inline-block px-2.5 py-0.5 rounded-md bg-white text-navy text-[11px] font-extrabold uppercase mb-2 border border-navy/10">Level Dasar • Analogi</div>
+              <p class="text-navy text-xs sm:text-sm leading-relaxed">
+                “Akar pohon mangrove di tepi pantai itu seperti <strong>pagar alami</strong>. Saat ombak besar datang, akar yang rapat ini menahan kekuatan air sehingga tanah pantai tidak mudah tersapu ke laut.”
+              </p>
+            </div>
+            <div class="text-[11px] text-navy/60 mt-3 pt-2 border-t border-navy/10 font-medium">Fokus: Kosakata sederhana & analogi harian</div>
+          </div>
+
+          <!-- Level Menengah -->
+          <div class="bg-skysoft-light border-t-4 border-gold rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="inline-block px-2.5 py-0.5 rounded-md bg-gold/20 text-navy text-[11px] font-extrabold uppercase mb-2">Level Menengah • Standar</div>
+              <p class="text-navy text-xs sm:text-sm leading-relaxed">
+                “Ekosistem mangrove memiliki sistem perakaran tunjang yang rapat. Struktur ini berfungsi meredam energi gelombang laut, memerangkap sedimen, serta mencegah terjadinya abrasi garis pantai.”
+              </p>
+            </div>
+            <div class="text-[11px] text-navy/60 mt-3 pt-2 border-t border-navy/10 font-medium">Fokus: Konsep ilmiah sesuai kurikulum</div>
+          </div>
+
+          <!-- Level Pengayaan -->
+          <div class="bg-navy text-white border-t-4 border-gold rounded-2xl p-5 shadow-md flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="inline-block px-2.5 py-0.5 rounded-md bg-gold text-navy text-[11px] font-extrabold uppercase">Level Pengayaan • Data</span>
+                <span class="text-[10px] text-skysoft/80 italic">(Contoh teks simulasi)</span>
+              </div>
+              <p class="text-skysoft text-xs sm:text-sm leading-relaxed">
+                “Di pantai dengan sabuk mangrove selebar 50 m, tinggi gelombang berkurang hingga <strong>60%</strong> dibanding pantai gundul. Analisislah dampak penebangan 30% mangrove terhadap laju mundurnya garis pantai!”
+              </p>
+            </div>
+            <div class="text-[11px] text-gold mt-3 pt-2 border-t border-white/15 font-medium">Fokus: Penalaran & analisis data kuantitatif (angka ilustrasi ajar)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-navy/50 border-t border-navy/10 pt-3">
+        <span>Konsep inti tetap sama, kedalaman penyajian disesuaikan kesiapan membaca</span>
+        <span class="font-semibold text-navy">Diferensiasi Konten</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 14: DIFERENSIASI PROSES (JEMBATAN PENYEBERANGAN)
+         ========================================================= -->
+    <section class="slide bg-skysoft-light lab-grid-bg p-8 sm:p-12 justify-between" data-title="Diferensiasi Proses" data-section="Diferensiasi">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-navy text-gold text-xs font-bold tracking-wider uppercase">Diferensiasi Proses</span>
+        <span class="text-xs font-semibold text-navy/60">Scaffolding Pertanyaan</span>
+      </div>
+
+      <div class="my-auto py-2">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy mb-2">
+          Scaffolding Pertanyaan: <span class="text-gold-dark italic">“Jembatan Penyeberangan”</span>
+        </h2>
+        <p class="text-sm text-navy/75 mb-6">Semua murid menyeberang menuju pemahaman ilmiah yang sama, namun panjang anak tangga bantuannya disesuaikan.</p>
+
+        <div class="grid sm:grid-cols-3 gap-4 items-end">
+          <div class="bg-white p-5 rounded-2xl border-b-4 border-skysoft-dark shadow-sm">
+            <div class="text-xs font-bold text-navy/60 uppercase mb-1">Perlu Bimbingan</div>
+            <h3 class="font-bold text-navy text-base mb-2">Identifikasi Fakta</h3>
+            <p class="text-xs sm:text-sm text-navy/80 italic">“Berdasarkan gambar pantai ini, bagian mana dari pohon mangrove yang langsung menahan ombak?”</p>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border-b-4 border-gold shadow-md sm:-translate-y-3">
+            <div class="text-xs font-bold text-gold-dark uppercase mb-1">Berkembang</div>
+            <h3 class="font-bold text-navy text-base mb-2">Jelaskan Mekanisme</h3>
+            <p class="text-xs sm:text-sm text-navy/80 italic">“Mengapa pantai yang tidak memiliki mangrove lebih cepat mengalami abrasi dibanding yang rimbun?”</p>
+          </div>
+          <div class="bg-navy text-white p-5 rounded-2xl border-b-4 border-gold shadow-lg sm:-translate-y-6">
+            <div class="text-xs font-bold text-gold uppercase mb-1">Mahir</div>
+            <h3 class="font-bold text-white text-base mb-2">Evaluasi & Solusi</h3>
+            <p class="text-xs sm:text-sm text-skysoft italic">“Jika anggaran desa terbatas, strategi apa yang paling efektif untuk memulihkan garis pantai dalam 2 tahun?”</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-navy/50 border-t border-navy/10 pt-3">
+        <span>Semua murid tetap aktif berproses berpikir ilmiah</span>
+        <span class="font-semibold text-navy">Scaffolding Bertingkat</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 15: DEMO PROMPT 1 (DIFERENSIASI)
+         ========================================================= -->
+    <section class="slide bg-white lab-grid-bg p-8 sm:p-12 justify-between" data-title="Contoh Prompt: Diferensiasi" data-section="Diferensiasi">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-navy text-gold text-xs font-bold tracking-wider uppercase">Praktik Prompting • 1</span>
+        <span class="text-xs font-semibold text-navy/60">Contoh Siap Adaptasi</span>
+      </div>
+
+      <div class="my-auto py-2">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-navy">Contoh Prompt Pembelajaran Berdiferensiasi</h2>
+            <p class="text-xs sm:text-sm text-navy/70">Topik: Ekosistem Pesisir & Abrasi Mangrove (Contoh SD/SMP — mudah diadaptasi ke SMA/Perkuliahan)</p>
+          </div>
+          <button onclick="copyPrompt('prompt-1-text')" class="inline-flex items-center gap-1.5 bg-skysoft-light hover:bg-skysoft text-navy border border-navy/15 font-semibold text-xs px-3.5 py-2 rounded-xl cursor-pointer transition" title="Salin teks prompt">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            Salin
+          </button>
+        </div>
+
+        <div class="bg-navy-dark text-skysoft rounded-2xl p-5 sm:p-6 font-mono text-xs sm:text-sm leading-relaxed border-2 border-gold/40 shadow-inner">
+          <p id="prompt-1-text">Bertindaklah sebagai guru IPA berpengalaman. Saya mengajar murid kelas 6 SD tentang materi Ekosistem Pesisir dan Dampak Penebangan Mangrove terhadap Abrasi. Banyak murid masih menganggap pohon mangrove hanya berfungsi sebagai penghijauan biasa, bukan pelindung fisik pantai. Buatkan satu teks bacaan fenomena lokal yang diadaptasi menjadi 3 level kesiapan membaca: (1) Level Dasar dengan bahasa sederhana dan analogi sehari-hari, (2) Level Menengah sesuai standar kurikulum, dan (3) Level Pengayaan yang menyertakan perbandingan data sederhana tentang ketinggian gelombang sebelum dan sesudah ada mangrove. Setelah itu, berikan 2 pertanyaan pemantik diskusi untuk masing-masing level. Sajikan dalam bentuk tabel yang rapi.</p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-navy/50 border-t border-navy/10 pt-3">
+        <span>Cukup ganti jenjang & topik (misal: Termodinamika SMA atau Biologi Umum PT) sesuai kebutuhan kelas</span>
+        <span class="font-semibold text-navy">Siap Diadaptasi</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 16: ASESMEN FORMATIF (TERMOMETER DIAGNOSTIK + RISET)
+         ========================================================= -->
+    <section class="slide bg-skysoft-light lab-grid-bg p-8 sm:p-12 justify-between" data-title="Asesmen Formatif Cepat" data-section="Asesmen">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-gold text-navy text-xs font-extrabold tracking-wider uppercase">Asesmen Formatif Cepat</span>
+        <span class="text-xs font-semibold text-navy/60">Deteksi Dini Miskonsepsi</span>
+      </div>
+
+      <div class="grid md:grid-cols-12 gap-6 items-center my-auto py-2">
+        <div class="md:col-span-5 flex flex-col items-center justify-center p-6 bg-white rounded-2xl border border-navy/10 shadow-sm">
+          <!-- Ilustrasi SVG Termometer -->
+          <svg class="w-36 h-36 float-soft" viewBox="0 0 100 120" fill="none">
+            <rect x="40" y="15" width="20" height="72" rx="10" fill="#EDF5FC" stroke="#0B2240" stroke-width="3"/>
+            <circle cx="50" cy="92" r="16" fill="#D4A437" stroke="#0B2240" stroke-width="3"/>
+            <rect x="46" y="42" width="8" height="45" rx="4" fill="#D4A437"/>
+            <line x1="64" y1="30" x2="72" y2="30" stroke="#0B2240" stroke-width="2"/>
+            <line x1="64" y1="45" x2="70" y2="45" stroke="#0B2240" stroke-width="2"/>
+            <line x1="64" y1="60" x2="72" y2="60" stroke="#0B2240" stroke-width="2"/>
+          </svg>
+          <span class="text-xs font-bold uppercase tracking-wider text-navy mt-2">Termometer Diagnostik</span>
+        </div>
+
+        <div class="md:col-span-7 space-y-4">
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy leading-tight">
+            Asesmen Formatif Bukan “Rapor Angka”, Melainkan <span class="text-gold-dark italic">Termometer Diagnostik</span>
+          </h2>
+          <p class="text-sm sm:text-base text-navy/80 leading-relaxed">
+            Saat dokter mengukur suhu tubuh pasien, tujuannya mendeteksi <strong>demam sejak dini</strong> agar penanganannya tepat. Di kelas IPA, asesmen formatif mendeteksi <strong>“demam miskonsepsi”</strong> sebelum murid masuk ke ujian akhir.
+          </p>
+          <div class="p-4 rounded-xl bg-white border-l-4 border-gold text-xs sm:text-sm text-navy leading-relaxed shadow-sm">
+            <strong>Bukti Empiris:</strong> Kajian <strong>Yan et al. (2024)</strong> menegaskan bahwa AI paling efektif berperan dalam <em>hybrid formative assessment</em>—mempercepat umpan balik tanpa menggantikan penilaian profesional guru.
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-[11px] text-navy/55 border-t border-navy/10 pt-3">
+        <span>Rujukan: Yan et al. (2024), <em>British Journal of Educational Technology</em>; Walton Family Foundation & Gallup (2025).</span>
+        <span class="font-semibold text-navy">Cepat mendeteksi, tepat menindaklanjuti</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 18: SOAL HAFALAN VS SOAL LITERASI SAINS
+         ========================================================= -->
+    <section class="slide bg-white lab-grid-bg p-8 sm:p-12 justify-between" data-title="Hafalan vs Literasi Sains" data-section="Asesmen">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-navy text-gold text-xs font-bold tracking-wider uppercase">Kualitas Instrumen</span>
+        <span class="text-xs font-semibold text-navy/60">Indikator Literasi Sains</span>
+      </div>
+
+      <div class="my-auto py-2">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy text-center mb-6">
+          Soal Hafalan vs <span class="text-gold-dark italic">Soal Literasi Sains</span>
+        </h2>
+
+        <div class="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+          <div class="p-6 rounded-2xl bg-slate-50 border-2 border-slate-200 flex flex-col justify-between">
+            <div>
+              <div class="inline-block px-3 py-1 rounded-full bg-slate-200 text-slate-700 text-xs font-bold uppercase mb-3">❌ Soal Hafalan Biasa</div>
+              <p class="font-serif text-lg text-slate-800 italic mb-4">“Apa yang dimaksud dengan efek rumah kaca?”</p>
+            </div>
+            <div class="text-xs sm:text-sm text-slate-600 border-t border-slate-200 pt-3">
+              <strong>Karakteristik:</strong> Menguji daya ingat definisi. Murid dapat menjawab benar secara tekstual meski belum memahami implikasinya dalam kehidupan nyata.
+            </div>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-navy text-white border-2 border-gold shadow-lg flex flex-col justify-between">
+            <div>
+              <div class="inline-block px-3 py-1 rounded-full bg-gold text-navy text-xs font-extrabold uppercase mb-3">✅ Soal Literasi Sains</div>
+              <p class="font-serif text-base sm:text-lg text-white italic mb-4">“Disajikan data suhu rata-rata kota selama 10 tahun terakhir yang naik 1,2°C. Jelaskan alasan ilmiah terjadinya perubahan tersebut dan evaluasi dua klaim solusi yang ditawarkan warga!”</p>
+            </div>
+            <div class="text-xs sm:text-sm text-skysoft border-t border-white/15 pt-3">
+              <strong>Karakteristik:</strong> Berbasis fenomena nyata, menuntut penalaran, penafsiran data, serta kemampuan membangun argumen berbasis bukti.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-navy/50 border-t border-navy/10 pt-3">
+        <span>Fokus Indikator Literasi Sains</span>
+        <span class="font-semibold text-navy">Menjelaskan • Mengevaluasi • Menafsirkan Data</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 18: RAHASIA DIAGNOSTIC DISTRACTORS
+         ========================================================= -->
+    <section class="slide bg-white lab-grid-bg p-8 sm:p-12 justify-between" data-title="Diagnostic Distractors" data-section="Asesmen">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-navy text-gold text-xs font-bold tracking-wider uppercase">Pengecoh Diagnostik</span>
+        <span class="text-xs font-semibold text-navy/60">Pemetaan Miskonsepsi</span>
+      </div>
+
+      <div class="my-auto py-2">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy mb-2">
+          Rahasia <span class="text-gold-dark italic">Diagnostic Distractors</span>
+        </h2>
+        <p class="text-sm text-navy/75 mb-5">Setiap pilihan pengecoh dirancang dari miskonsepsi umum murid, sehingga satu jawaban salah langsung memberi data diagnostik bagi guru:</p>
+
+        <div class="bg-skysoft-light rounded-2xl p-5 border border-navy/10 max-w-4xl mx-auto">
+          <div class="font-bold text-navy text-sm sm:text-base mb-3">
+            Contoh Soal: Mengapa pakaian basah yang dijemur di tempat teduh tetap bisa kering?
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-300">
+              <strong class="text-emerald-800">A. (Benar)</strong> Molekul air di permukaan tetap menguap perlahan meski tidak mendidih.
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-navy/10">
+              <strong class="text-red-600">B. (Pengecoh 1)</strong> Air menghilang begitu saja saat terkena angin.
+              <div class="text-[11px] text-navy/60 mt-1">→ Terdeteksi: Mengira materi bisa lenyap tanpa berubah wujud.</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-navy/10">
+              <strong class="text-red-600">C. (Pengecoh 2)</strong> Air meresap habis masuk ke dalam serat kain.
+              <div class="text-[11px] text-navy/60 mt-1">→ Terdeteksi: Belum memahami perpindahan molekul ke udara.</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-navy/10">
+              <strong class="text-red-600">D. (Pengecoh 3)</strong> Suhu tempat teduh diam-diam mencapai 100°C.
+              <div class="text-[11px] text-navy/60 mt-1">→ Terdeteksi: Mengira penguapan hanya terjadi pada titik didih.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-navy/50 border-t border-navy/10 pt-3">
+        <span>Diagnosis Cepat Tanpa Koreksi Esai Panjang</span>
+        <span class="font-semibold text-navy">Jawaban salah = peta miskonsepsi</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 19: DEMO PROMPT 2 (ASESMEN FORMATIF)
+         ========================================================= -->
+    <section class="slide bg-white lab-grid-bg p-8 sm:p-12 justify-between" data-title="Contoh Prompt: Asesmen" data-section="Asesmen">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-navy text-gold text-xs font-bold tracking-wider uppercase">Praktik Prompting • 2</span>
+        <span class="text-xs font-semibold text-navy/60">Contoh Siap Adaptasi</span>
+      </div>
+
+      <div class="my-auto py-2">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-navy">Contoh Prompt Asesmen Formatif & Deteksi Miskonsepsi</h2>
+            <p class="text-xs sm:text-sm text-navy/70">Topik: Perubahan Wujud Zat, Kalor & Siklus Air (Jenjang SMP/SMA & Sains Dasar)</p>
+          </div>
+          <button onclick="copyPrompt('prompt-2-text')" class="inline-flex items-center gap-1.5 bg-skysoft-light hover:bg-skysoft text-navy border border-navy/15 font-semibold text-xs px-3.5 py-2 rounded-xl cursor-pointer transition" title="Salin teks prompt">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            Salin
+          </button>
+        </div>
+
+        <div class="bg-navy-dark text-skysoft rounded-2xl p-5 sm:p-6 font-mono text-xs sm:text-sm leading-relaxed border-2 border-gold/40 shadow-inner">
+          <p id="prompt-2-text">Bertindaklah sebagai pengembang soal literasi sains. Buatkan 3 soal pilihan ganda berbasis konteks nyata tentang topik Perubahan Wujud Zat, Kalor, dan Siklus Air untuk murid SMP/SMA (dapat disesuaikan untuk SD atau mahasiswa sains dasar). Gunakan indikator literasi sains: menjelaskan fenomena secara ilmiah dan menafsirkan data sederhana. Aturan khusus: setiap opsi pengecoh (jawaban salah) harus mencerminkan miskonsepsi umum murid (misalnya: mengira uap air berasal dari air yang hilang atau mengira penguapan hanya terjadi saat air mendidih). Di bawah setiap soal, cantumkan kunci jawaban serta penjelasan singkat mengenai miskonsepsi apa yang terdeteksi jika murid memilih pengecoh tersebut.</p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-navy/50 border-t border-navy/10 pt-3">
+        <span>Menghasilkan soal kontekstual beserta kunci dan pemetaan miskonsepsi lintas jenjang</span>
+        <span class="font-semibold text-navy">Siap Diadaptasi</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 21 (BARU): STUDI KASUS KURASI — BEFORE VS AFTER HASIL AI
+         ========================================================= -->
+    <section class="slide bg-white lab-grid-bg p-8 sm:p-12 justify-between" data-title="Studi Kasus: Before–After Kurasi AI" data-section="Asesmen">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-gold text-navy text-xs font-extrabold tracking-wider uppercase">Studi Kasus Kurasi</span>
+        <span class="text-xs font-semibold text-navy/60">Audit Nyata Keluaran AI</span>
+      </div>
+
+      <div class="my-auto py-2 max-w-5xl mx-auto w-full">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy mb-1 text-center">
+          Menguji Hasil AI: <span class="text-gold-dark italic">Before–After</span> Kurasi PCK Guru
+        </h2>
+        <p class="text-center text-xs sm:text-sm text-navy/75 mb-5">
+          Teks AI sering tampak rapi secara bahasa, namun tetap memerlukan audit konsep sains dan konteks lokal sebelum digunakan di kelas.
+        </p>
+
+        <div class="grid md:grid-cols-2 gap-5 items-stretch">
+          <!-- BEFORE: Draf Mentah AI -->
+          <div class="p-5 rounded-2xl bg-red-50/70 border-2 border-red-200 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 text-red-800 text-xs font-extrabold uppercase mb-3">
+                <span>❌ Before • Draf Mentah AI</span>
+              </div>
+              <p class="text-xs sm:text-sm text-navy/90 leading-relaxed bg-white p-3.5 rounded-xl border border-red-100 mb-3">
+                “Pada musim panas di danau besar, air hanya akan menguap ke udara <span class="bg-red-100 text-red-800 font-semibold px-1 rounded">ketika suhu permukaannya mencapai titik didih 100°C</span>. Menurut survei, <span class="bg-red-100 text-red-800 font-semibold px-1 rounded">92% penduduk</span> merasakan dampaknya langsung.”
+              </p>
+            </div>
+            <div class="space-y-1.5 text-xs text-red-900/85 border-t border-red-200/80 pt-3">
+              <div><strong>• Cacat Konsep (CK):</strong> Penguapan keliru disamakan dengan mendidih.</div>
+              <div><strong>• Konteks & Data:</strong> Contoh asing & angka 92% tidak jelas sumbernya.</div>
+            </div>
+          </div>
+
+          <!-- AFTER: Hasil Kurasi PCK Guru -->
+          <div class="p-5 rounded-2xl bg-navy text-white border-2 border-gold flex flex-col justify-between shadow-lg">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold text-navy text-xs font-extrabold uppercase mb-3">
+                <span>✅ After • Hasil Kurasi PCK Guru</span>
+              </div>
+              <p class="text-xs sm:text-sm text-skysoft leading-relaxed bg-white/10 p-3.5 rounded-xl border border-white/15 mb-3">
+                “Di perairan <span class="text-gold font-semibold">Danau Limboto & pesisir Teluk Tomini</span>, molekul air di permukaan <span class="text-gold font-semibold">terus menguap perlahan pada berbagai suhu</span> akibat energi panas matahari, meski air tidak mendidih.”
+              </p>
+            </div>
+            <div class="space-y-1.5 text-xs text-skysoft border-t border-white/15 pt-3">
+              <div><strong class="text-gold">• Konsep Akurat:</strong> Membedakan penguapan (<em>evaporasi</em>) dengan mendidih.</div>
+              <div><strong class="text-gold">• Kontekstual & Jujur:</strong> Dekat dengan lingkungan murid dan bebas angka fiktif.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 p-3 rounded-xl bg-skysoft-light border border-navy/10 text-center text-xs sm:text-sm text-navy font-medium">
+          ⚡ <strong>Inti Kolaborasi:</strong> AI menyusun kerangka awal dalam hitungan detik; <strong>kurasi PCK guru</strong> menjaga mutu ilmiahnya dalam hitungan menit.
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-navy/50 border-t border-navy/10 pt-3">
+        <span>Bukti Konkret Mengapa Kepakaran Guru Tidak Tergantikan</span>
+        <span class="font-semibold text-navy">Kurasi Berbasis PCK</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 22: 5 PILAR KURASI & VERIFIKASI GURU
+         ========================================================= -->
+    <section class="slide bg-skysoft-light lab-grid-bg p-8 sm:p-12 justify-between" data-title="Lima Pilar Verifikasi & Etika" data-section="Penutup">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-gold text-navy text-xs font-extrabold tracking-wider uppercase">Kurasi & Etika Data</span>
+        <span class="text-xs font-semibold text-navy/60">Kendali Mutu Pendidik</span>
+      </div>
+
+      <div class="my-auto py-2 max-w-5xl mx-auto w-full">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy text-center mb-2">
+          Lima Pilar Audit Kritis & Etika Sebelum Materi Masuk Kelas
+        </h2>
+        <p class="text-center text-xs sm:text-sm text-navy/75 mb-5">
+          Sejalan dengan pesan <strong>kurasi pengetahuan</strong> (Prof. Stella Christie) serta rekomendasi <strong>Cooper (2023)</strong> dan <strong>UNESCO (2023)</strong>:
+        </p>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <div class="flex items-start gap-3 p-4 rounded-2xl bg-white border border-navy/10 shadow-sm">
+            <div class="w-8 h-8 rounded-lg bg-navy text-gold font-bold text-xs flex items-center justify-center shrink-0">01</div>
+            <div>
+              <div class="font-bold text-navy text-sm">Validasi Akurasi Konsep IPA</div>
+              <div class="text-xs text-navy/75 mt-0.5">Pastikan tidak ada hukum sains, definisi, atau penalaran kausal yang keliru.</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-4 rounded-2xl bg-white border border-navy/10 shadow-sm">
+            <div class="w-8 h-8 rounded-lg bg-navy text-gold font-bold text-xs flex items-center justify-center shrink-0">02</div>
+            <div>
+              <div class="font-bold text-navy text-sm">Kesesuaian Usia & Kesiapan</div>
+              <div class="text-xs text-navy/75 mt-0.5">Sesuaikan panjang kalimat, istilah ilmiah, dan keterbacaan dengan jenjang kelas.</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-4 rounded-2xl bg-white border border-navy/10 shadow-sm">
+            <div class="w-8 h-8 rounded-lg bg-navy text-gold font-bold text-xs flex items-center justify-center shrink-0">03</div>
+            <div>
+              <div class="font-bold text-navy text-sm">Relevansi Konteks Lokal</div>
+              <div class="text-xs text-navy/75 mt-0.5">Ganti contoh generik AI dengan fenomena lingkungan nyata di sekitar sekolah.</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-4 rounded-2xl bg-white border border-navy/10 shadow-sm">
+            <div class="w-8 h-8 rounded-lg bg-navy text-gold font-bold text-xs flex items-center justify-center shrink-0">04</div>
+            <div>
+              <div class="font-bold text-navy text-sm">Bebas Data & Sitasi Fiktif</div>
+              <div class="text-xs text-navy/75 mt-0.5">Verifikasi setiap angka, statistik, dan sumber rujukan yang dihasilkan AI.</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-4 rounded-2xl bg-navy text-white border-2 border-gold shadow-md sm:col-span-2">
+            <div class="w-8 h-8 rounded-lg bg-gold text-navy font-extrabold text-xs flex items-center justify-center shrink-0">05</div>
+            <div>
+              <div class="font-bold text-gold text-sm">Privasi & Keamanan Data Murid (Wajib)</div>
+              <div class="text-xs text-skysoft mt-0.5 leading-relaxed">
+                Saat menganalisis hasil asesmen formatif dengan AI, <strong>jangan pernah mengunggah nama asli, NISN, foto, atau data pribadi murid</strong> ke dalam kolom <em>prompt</em>. Gunakan kode anonim (misal: Murid A, Murid B).
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-navy/50 border-t border-navy/10 pt-3">
+        <span>Kendali Mutu & Etika Digital Sepenuhnya di Tangan Pendidik</span>
+        <span class="font-semibold text-navy">PCK Tidak Tergantikan</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 22 (BARU): PELUANG RISET BAGI MAHASISWA S1, S2 & DOSEN
+         ========================================================= -->
+    <section class="slide bg-white lab-grid-bg p-8 sm:p-12 justify-between" data-title="Peluang Riset S1, S2 & Dosen" data-section="Penutup">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-navy text-gold text-xs font-bold tracking-wider uppercase">Agenda Riset Pendidikan IPA</span>
+        <span class="text-xs font-semibold text-navy/60">Untuk Mahasiswa S1, S2 & Dosen</span>
+      </div>
+
+      <div class="my-auto py-2 max-w-5xl mx-auto w-full">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy mb-2">
+          Celah Riset Potensial untuk <span class="text-gold-dark italic">Skripsi, Tesis & Publikasi</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-navy/75 mb-6">
+          Bagi rekan mahasiswa S1, S2, dan Bapak/Ibu dosen, pertemuan antara PCK, AI generatif, dan literasi sains membuka ruang penelitian empiris yang masih sangat luas:
+        </p>
+
+        <div class="grid md:grid-cols-3 gap-4">
+          <div class="p-5 rounded-2xl bg-skysoft-light border-l-4 border-navy shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-extrabold text-gold-dark uppercase mb-1">Arah Riset 01 • Audit Ilmiah</div>
+              <h3 class="font-serif font-bold text-base sm:text-lg text-navy mb-2">Pemetaan Halusinasi AI pada Konsep IPA</h3>
+              <p class="text-xs sm:text-sm text-navy/80 leading-relaxed">
+                Menganalisis pola kesalahan konseptual yang dihasilkan berbagai model AI pada topik abstrak (misal: fotosintesis, kalor, atau ekosistem) serta strategi koreksinya.
+              </p>
+            </div>
+            <div class="mt-4 pt-2 border-t border-navy/10 text-[11px] font-semibold text-navy/70">Metode: Analisis Konten / Kualitatif</div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-skysoft-light border-l-4 border-gold shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-extrabold text-gold-dark uppercase mb-1">Arah Riset 02 • Pengembangan (R&D)</div>
+              <h3 class="font-serif font-bold text-base sm:text-lg text-navy mb-2">Efektivitas Diagnostic Distractors</h3>
+              <p class="text-xs sm:text-sm text-navy/80 leading-relaxed">
+                Menguji validitas butir soal pengecoh diagnostik berbantuan AI serta dampaknya terhadap penurunan miskonsepsi dan peningkatan literasi sains murid.
+              </p>
+            </div>
+            <div class="mt-4 pt-2 border-t border-navy/10 text-[11px] font-semibold text-navy/70">Metode: R&D / Kuasi Eksperimen</div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-navy text-white border-l-4 border-gold shadow-md flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-extrabold text-gold uppercase mb-1">Arah Riset 03 • Kompetensi Guru</div>
+              <h3 class="font-serif font-bold text-base sm:text-lg text-white mb-2">Penguatan Intelligent-TPACK Pendidik</h3>
+              <p class="text-xs sm:text-sm text-skysoft leading-relaxed">
+                Merancang model pelatihan atau instrumen pengukuran <em>Intelligent-TPACK</em> bagi calon guru dan guru IPA dalam menyusun pembelajaran berdiferensiasi.
+              </p>
+            </div>
+            <div class="mt-4 pt-2 border-t border-white/15 text-[11px] font-semibold text-gold">Metode: Mixed-Methods / Studi Kasus</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-navy/50 border-t border-navy/10 pt-3">
+        <span>Dari Praktik Kelas Menuju Kontribusi Ilmiah Nasional & Internasional</span>
+        <span class="font-semibold text-navy">Pascasarjana S3 Pendidikan IPA UNG</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 23: PENUTUP REFLEKTIF & AKSI NYATA
+         ========================================================= -->
+    <section class="slide bg-navy lab-grid-dark text-white p-8 sm:p-12 justify-between" data-title="Penutup Reflektif" data-section="Penutup">
+      <!-- Ornamen Atom Sudut Kiri Atas -->
+      <svg class="absolute -left-16 -top-16 w-72 h-72 opacity-15 pointer-events-none" viewBox="0 0 200 200" fill="none">
+        <g class="orbit-slow">
+          <ellipse cx="100" cy="100" rx="80" ry="30" stroke="#D4A437" stroke-width="2" transform="rotate(30 100 100)"/>
+        </g>
+        <g class="orbit-reverse">
+          <ellipse cx="100" cy="100" rx="80" ry="30" stroke="#D6E8F8" stroke-width="2" transform="rotate(-30 100 100)"/>
+        </g>
+      </svg>
+
+      <div class="flex items-center justify-between relative z-10">
+        <span class="px-3 py-1 rounded-full bg-gold text-navy text-xs font-extrabold tracking-wider uppercase">Refleksi Penutup</span>
+        <span class="text-xs font-semibold text-skysoft">Terima Kasih</span>
+      </div>
+
+      <div class="max-w-4xl mx-auto text-center my-auto relative z-10 py-2">
+        <div class="text-xs uppercase tracking-[0.2em] text-gold font-bold mb-3">Pertanyaan Reflektif untuk Kita Semua</div>
+        <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold leading-snug text-white mb-6">
+          Sudahkah kita menggunakan AI untuk <span class="text-gold italic">memperkuat daya nalar murid</span>—bukan menggantikannya?
+        </h2>
+        <div class="inline-block bg-white/10 border border-gold/50 rounded-2xl p-4 sm:p-5 text-left max-w-2xl mb-5">
+          <div class="text-xs font-extrabold text-gold uppercase mb-1">Langkah Kecil Minggu Depan</div>
+          <p class="text-xs sm:text-sm text-skysoft leading-relaxed">
+            Pilih <strong>satu topik IPA</strong> yang akan diajarkan atau diteliti. Terapkan <strong>Rumus Prompt PCK</strong> untuk menyusun satu LKPD berdiferensiasi atau tiga soal pengecoh diagnostik, lakukan audit kritis dengan lima pilar kurasi & etika data, lalu amati bagaimana murid lebih aktif berproses berpikir.
+          </p>
+          <div class="mt-3 pt-2.5 border-t border-white/15 text-xs text-white/90">
+            <span class="text-gold font-bold">Jembatan ke Sesi Berikutnya:</span> Fondasi materi berdiferensiasi dan asesmen diagnostik yang kokoh inilah yang selanjutnya siap dikemas lebih menarik melalui <strong>gamifikasi pembelajaran IPA</strong>.
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-white/15 flex flex-col items-center">
+          <div class="font-serif text-xl sm:text-2xl font-bold text-gold mb-1">Terima Kasih atas Perhatian Anda</div>
+          <div class="text-sm sm:text-base font-bold text-white">Abdul Rahman Utina, S.Pd., M.Pd.</div>
+          <div class="text-xs text-skysoft">Pembicara Utama • Pascasarjana S3 Pendidikan IPA, Universitas Negeri Gorontalo</div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-skysoft/60 border-t border-white/15 pt-3 relative z-10">
+        <span>Seminar Nasional • Rabu, 23 Desember 2026</span>
+        <span class="text-gold font-semibold">Universitas Negeri Gorontalo</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 25 (LAMPIRAN): DAFTAR REFERENSI UTAMA (APA STYLE)
+         ========================================================= -->
+    <section class="slide bg-white lab-grid-bg p-8 sm:p-12 justify-between" data-title="Daftar Referensi Utama" data-section="Lampiran">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-navy text-gold text-xs font-bold tracking-wider uppercase">Lampiran Akademik</span>
+        <span class="text-xs font-semibold text-navy/60">Format APA 7th Edition</span>
+      </div>
+
+      <div class="my-auto py-2 max-w-5xl mx-auto w-full">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy mb-1">
+          Daftar Referensi Utama
+        </h2>
+        <p class="text-xs text-navy/65 mb-4">Rujukan ilmiah yang mendasari kerangka teori, data empiris, dan rekomendasi pedagogis dalam presentasi ini.</p>
+
+        <div class="grid md:grid-cols-2 gap-x-6 gap-y-2.5 text-[11px] sm:text-xs text-navy/85 leading-relaxed bg-skysoft-light/60 p-5 rounded-2xl border border-navy/10">
+          <p class="pl-4 -indent-4">Blonder, R., Feldman-Maggor, Y., & Rap, S. (2024). What can be learned from lectures? Generative AI and chemistry teachers' PCK. <em>Journal of Chemical Education</em>, 101(5).</p>
+          <p class="pl-4 -indent-4">Celik, I. (2023). Towards Intelligent-TPACK: An empirical study on teachers' professional knowledge to ethically integrate artificial intelligence (AI)-based tools into education. <em>Computers in Human Behavior</em>, 138, 107468.</p>
+          <p class="pl-4 -indent-4">Chiu, T. K. F. (2023). The impact of Generative AI (GenAI) on practices, policies and research direction in education: A case of ChatGPT and Midjourney. <em>Interactive Learning Environments</em>.</p>
+          <p class="pl-4 -indent-4">Cooper, G. (2023). Examining science education in ChatGPT: An exploratory study of generative artificial intelligence. <em>Journal of Science Education and Technology</em>, 32(3), 444–452.</p>
+          <p class="pl-4 -indent-4">Lee, G. G., & Zhai, X. (2024). Using ChatGPT for science learning: A study on pre-service teachers' lesson planning. <em>IEEE Transactions on Learning Technologies</em>.</p>
+          <p class="pl-4 -indent-4">Miao, F., & Holmes, W. (2023). <em>Guidance for generative AI in education and research</em>. UNESCO.</p>
+          <p class="pl-4 -indent-4">Mishra, P., & Koehler, M. J. (2006). Technological pedagogical content knowledge: A framework for teacher knowledge. <em>Teachers College Record</em>, 108(6), 1017–1054.</p>
+          <p class="pl-4 -indent-4">Peikos, G., & Stavrou, D. (2025). Reconceptualizing science teaching and learning with generative AI. <em>Research in Science Education</em>.</p>
+          <p class="pl-4 -indent-4">Shulman, L. S. (1986). Those who understand: Knowledge growth in teaching. <em>Educational Researcher</em>, 15(2), 4–14.</p>
+          <p class="pl-4 -indent-4">Walton Family Foundation & Gallup. (2025). <em>Teaching for tomorrow: Unlocking six weeks a year with AI</em>. Gallup, Inc.</p>
+          <p class="pl-4 -indent-4 md:col-span-2">Yan, L., Sha, L., Zhao, L., Li, Y., Martinez-Maldonado, R., Chen, G., Li, X., Jin, Y., & Gašević, D. (2024). Practical and ethical challenges of large language models in education: A systematic scoping review. <em>British Journal of Educational Technology</em>, 55(1), 90–112.</p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-navy/50 border-t border-navy/10 pt-3">
+        <span>Disiapkan sebagai bahan penelusuran bagi dosen & mahasiswa Pascasarjana</span>
+        <span class="font-semibold text-navy">Universitas Negeri Gorontalo</span>
+      </div>
+    </section>
+
+    <!-- PROGRESS BAR DI BAGIAN BAWAH SLIDE -->
+    <div class="absolute bottom-0 left-0 right-0 h-1.5 bg-navy/10 z-30">
+      <div id="progress-bar" class="h-full bg-gold transition-all duration-300" style="width: 5%;"></div>
+    </div>
+
+  </div>
+
+  <!-- KONTROL NAVIGASI UTAMA (DI LUAR KANVAS 16:9) -->
+  <div class="w-full max-w-[1280px] flex items-center justify-between mt-3 px-2 text-white">
+    <div class="flex items-center gap-2">
+      <button onclick="prevSlide()" id="btn-prev" class="flex items-center gap-1.5 bg-navy-light hover:bg-navy border border-white/15 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+        <span class="hidden sm:inline">Sebelumnya</span>
+      </button>
+      <button onclick="nextSlide()" id="btn-next" class="flex items-center gap-1.5 bg-gold hover:bg-gold-light text-navy px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+        <span class="hidden sm:inline">Berikutnya</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+
+    <!-- Indikator Slide Dinamis -->
+    <div class="text-xs sm:text-sm font-bold tracking-wider bg-navy-light px-4 py-1.5 rounded-full border border-white/15 text-skysoft">
+      <span id="slide-counter" class="text-gold">1</span> / <span id="slide-total">25</span>
+    </div>
+
+    <!-- Tombol Daftar Isi & Fullscreen -->
+    <div class="flex items-center gap-2">
+      <button onclick="openOverview()" class="flex items-center gap-1.5 bg-navy-light hover:bg-navy border border-white/15 px-3 py-2 rounded-xl text-xs font-semibold transition cursor-pointer" title="Daftar Isi Slide">
+        <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <span class="hidden sm:inline">Daftar Slide</span>
+      </button>
+      <button onclick="toggleFullscreen()" class="flex items-center gap-1.5 bg-navy-light hover:bg-navy border border-white/15 px-3 py-2 rounded-xl text-xs font-semibold transition cursor-pointer" title="Layar Penuh">
+        <svg class="w-4 h-4 text-skysoft" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l-5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+        <span class="hidden sm:inline">Fullscreen</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // State Presentasi
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const totalSlides = slides.length;
+    let currentIndex = 0;
+
+    document.getElementById('slide-total').textContent = totalSlides;
+
+    // Update Tampilan Slide
+    function updateSlideUI() {
+      slides.forEach((slide, idx) => {
+        slide.classList.remove('active', 'prev');
+        if (idx === currentIndex) {
+          slide.classList.add('active');
+          slide.scrollTop = 0;
+        } else if (idx < currentIndex) {
+          slide.classList.add('prev');
+        }
+      });
+
+      // Update Counter & Progress Bar
+      document.getElementById('slide-counter').textContent = currentIndex + 1;
+      const pct = ((currentIndex + 1) / totalSlides) * 100;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+
+      // Update Status Tombol Navigasi
+      document.getElementById('btn-prev').disabled = currentIndex === 0;
+      document.getElementById('btn-next').disabled = currentIndex === totalSlides - 1;
+    }
+
+    function nextSlide() {
+      if (currentIndex < totalSlides - 1) {
+        currentIndex++;
+        updateSlideUI();
+      }
+    }
+
+    function prevSlide() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        updateSlideUI();
+      }
+    }
+
+    function goToSlide(index) {
+      if (index >= 0 && index < totalSlides) {
+        currentIndex = index;
+        updateSlideUI();
+        closeOverview();
+      }
+    }
+
+    // Navigasi Keyboard (Panah Kiri/Kanan)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        prevSlide();
+      } else if (e.key === 'Escape') {
+        closeOverview();
+      }
+    });
+
+    // Mode Fullscreen
+    function toggleFullscreen() {
+      const elem = document.getElementById('presentation-wrapper');
+      if (!document.fullscreenElement) {
+        if (elem.requestFullscreen) {
+          elem.requestFullscreen();
+        } else if (elem.webkitRequestFullscreen) {
+          elem.webkitRequestFullscreen();
+        }
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      }
+    }
+
+    // Modal Overview / Daftar Isi
+    const overviewModal = document.getElementById('overview-modal');
+    const overviewGrid = document.getElementById('overview-grid');
+
+    function buildOverviewGrid() {
+      overviewGrid.innerHTML = '';
+      slides.forEach((slide, idx) => {
+        const title = slide.getAttribute('data-title') || `Slide ${idx + 1}`;
+        const section = slide.getAttribute('data-section') || '';
+        const isCurrent = idx === currentIndex;
+        const btn = document.createElement('button');
+        btn.className = `text-left p-3 rounded-xl border transition cursor-pointer ${
+          isCurrent 
+            ? 'bg-navy text-white border-gold shadow-md' 
+            : 'bg-white text-navy border-navy/10 hover:border-gold hover:bg-skysoft-light'
+        }`;
+        btn.innerHTML = `
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-extrabold ${isCurrent ? 'text-gold' : 'text-gold-dark'}">Slide ${idx + 1}</span>
+            <span class="text-[10px] opacity-70 uppercase">${section}</span>
+          </div>
+          <div class="text-xs font-bold leading-snug line-clamp-2">${title}</div>
+        `;
+        btn.onclick = () => goToSlide(idx);
+        overviewGrid.appendChild(btn);
+      });
+    }
+
+    function openOverview() {
+      buildOverviewGrid();
+      overviewModal.classList.remove('hidden');
+      overviewModal.classList.add('flex');
+    }
+
+    function closeOverview() {
+      overviewModal.classList.add('hidden');
+      overviewModal.classList.remove('flex');
+    }
+
+    document.getElementById('close-overview').addEventListener('click', closeOverview);
+    overviewModal.addEventListener('click', (e) => {
+      if (e.target === overviewModal) closeOverview();
+    });
+
+    // Toast Notification
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('opacity-0', '-translate-y-4', 'pointer-events-none');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
+      }, 2400);
+    }
+
+    // Fungsi Salin Prompt (menggunakan execCommand agar aman di iFrame)
+    function copyPrompt(elementId) {
+      const text = document.getElementById(elementId).innerText;
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Prompt berhasil disalin ke clipboard!');
+      } catch (err) {
+        showToast('Gagal menyalin, silakan blok dan salin manual.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Inisialisasi Awal
+    updateSlideUI();
+  </script>
+</body>
+</html>
